@@ -7,14 +7,17 @@ import java.util.List;
 import ar.com.avaco.fwk.core.domain.filter.AbstractFilter;
 import ar.com.avaco.fwk.core.domain.filter.FilterData;
 import ar.com.avaco.fwk.core.domain.filter.FilterDataType;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.OrigenMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoPiezaStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.DireccionMovimientoStock;
 import ar.com.avaco.nitrophyl.dto.PiezaMovimientoStockFilterDTO;
 
 public class PiezaMovimientoStockFilter extends AbstractFilter {
 
 	private Long idPieza;
 
-	private OrigenMovimientoStock origen;
+	private TipoMovimientoPiezaStock origen;
+
+	private DireccionMovimientoStock direccion;
 
 	private LocalDate fechaDesde;
 
@@ -24,11 +27,20 @@ public class PiezaMovimientoStockFilter extends AbstractFilter {
 	}
 
 	public PiezaMovimientoStockFilter(PiezaMovimientoStockFilterDTO filter) {
-		super(filter.getPageSize(), filter.getPage(), filter.getAsc(), filter.getIdx());
+		super(filter.getPageSize(), filter.getPage(), filter.getAsc(), propiedadOrden(filter.getIdx()));
 		this.idPieza = filter.getIdPieza();
 		this.origen = filter.getOrigen();
+		this.direccion = filter.getDireccion();
 		this.fechaDesde = filter.getFechaDesde();
 		this.fechaHasta = filter.getFechaHasta();
+	}
+
+	private static String propiedadOrden(String idx) {
+		if ("piezaNombre".equals(idx))
+			return "piezaStockLote.piezaStock.pieza.denominacion";
+		if ("formula".equals(idx))
+			return "piezaStockLote.piezaStock.pieza.detalleFormula.formula.nombre";
+		return idx;
 	}
 
 	@Override
@@ -36,10 +48,16 @@ public class PiezaMovimientoStockFilter extends AbstractFilter {
 		List<FilterData> filters = new ArrayList<FilterData>();
 
 		if (idPieza != null)
-			filters.add(new FilterData("pieza.id", idPieza, FilterDataType.EQUALS));
+			filters.add(new FilterData("piezaStockLote.piezaStock.pieza.id", idPieza, FilterDataType.EQUALS));
 
 		if (origen != null)
 			filters.add(new FilterData("origen", origen, FilterDataType.EQUALS));
+
+		if (direccion != null) {
+			TipoMovimientoPiezaStock[] origenes = java.util.Arrays.stream(TipoMovimientoPiezaStock.values())
+					.filter(tipo -> tipo.getDireccion() == direccion).toArray(TipoMovimientoPiezaStock[]::new);
+			filters.add(new FilterData("origen", origenes, FilterDataType.IN));
+		}
 
 		if (fechaDesde != null)
 			filters.add(new FilterData("fecha", fechaDesde, FilterDataType.EQUALS_MORE_THAN));

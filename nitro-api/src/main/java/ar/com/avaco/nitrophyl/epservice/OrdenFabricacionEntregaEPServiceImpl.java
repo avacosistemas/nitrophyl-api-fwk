@@ -21,7 +21,7 @@ import ar.com.avaco.nitrophyl.domain.entities.fabricacion.OrdenFabricacion;
 import ar.com.avaco.nitrophyl.domain.entities.fabricacion.OrdenFabricacionEntrega;
 import ar.com.avaco.nitrophyl.domain.entities.fabricacion.TipoEventoOrdenCompra;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.EstadoReserva;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.OrigenMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoPiezaStock;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.Pieza;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.PiezaStockLote;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.PiezaStockLoteMovimiento;
@@ -103,7 +103,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 		// Regisro el movimiento
 		movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 				.ordenFabricacionEntrega(generarEntrega).cantidad(entrega.getCantidad()).fecha(LocalDate.now())
-				.observacion("Ingreso por entrega " + generarEntrega.getId()).origen(OrigenMovimientoStock.PRODUCCION)
+				.observacion("Ingreso por entrega " + generarEntrega.getId()).origen(TipoMovimientoPiezaStock.PRODUCCION)
 				.build());
 
 		// Obtengo el total de las reservas activas
@@ -131,7 +131,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 			movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 					.ordenFabricacionEntrega(generarEntrega).cantidad(efectiva).fecha(LocalDate.now())
 					.observacion("Reserva " + reserva.getId() + " por entrega " + generarEntrega.getId())
-					.origen(OrigenMovimientoStock.RESERVA_PEDIDO).build());
+					.origen(TipoMovimientoPiezaStock.RESERVA_PEDIDO).build());
 		}
 		actualizarEstado(ordenFabricacion);
 		ordenFabricacionService.update(ordenFabricacion);
@@ -157,7 +157,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 			throw new ErrorValidationException("La entrega ya está cancelada", null);
 
 		// Libero las reservas asignadas a esa entrega
-		liberarReservas(entrega, accion.getObservaciones(), OrigenMovimientoStock.CANCELACION_ENTREGA);
+		liberarReservas(entrega, accion.getObservaciones(), TipoMovimientoPiezaStock.CANCELACION_ENTREGA);
 		
 		// Obtengo la OF 
 		OrdenFabricacion of = entrega.getOrdenFabricacion();
@@ -216,7 +216,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 		
 		// Libero la reserva que se hizo de stock a la OF original
 		List<PiezaStockReserva> reservasOrigen = liberarReservas(entrega, accion.getObservaciones(),
-				OrigenMovimientoStock.CANCELACION_RESERVA);
+				TipoMovimientoPiezaStock.CANCELACION_RESERVA);
 		
 		PiezaStockReserva primera = reservasOrigen.get(0);
 		
@@ -240,7 +240,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 		
 		// Registro el movimiento
 		movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(ingreso).cantidad(aAsignar)
-				.fecha(LocalDate.now()).origen(OrigenMovimientoStock.RESERVA_PEDIDO)
+				.fecha(LocalDate.now()).origen(TipoMovimientoPiezaStock.RESERVA_PEDIDO)
 				.observacion("Reasignación a OF " + ordenFabricacionDestino.getNumeroOT()).build());
 		
 		// Actualizo estado
@@ -265,7 +265,7 @@ public class OrdenFabricacionEntregaEPServiceImpl extends
 	 * @return
 	 */
 	private List<PiezaStockReserva> liberarReservas(OrdenFabricacionEntrega entrega, String motivo,
-			OrigenMovimientoStock origen) {
+			TipoMovimientoPiezaStock origen) {
 
 		// Busco las reservas asociadas a esa entrega
 		List<PiezaStockReserva> reservas = reservaStockService.listarActivasPorEntrega(entrega.getId());

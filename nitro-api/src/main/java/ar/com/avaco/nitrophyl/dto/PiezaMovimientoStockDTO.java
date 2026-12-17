@@ -10,7 +10,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import ar.com.avaco.fwk.core.component.dto.entity.DTOAuditableEntity;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.OrigenMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoPiezaStock;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -35,7 +35,7 @@ public class PiezaMovimientoStockDTO extends DTOAuditableEntity<Long> {
 
 	private String observacion;
 
-	private OrigenMovimientoStock origen;
+	private TipoMovimientoPiezaStock origen;
 
 	@Builder.Default
 	private List<Long> idLotesOrigen = new ArrayList<Long>();

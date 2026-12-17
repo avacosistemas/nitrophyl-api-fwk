@@ -5,7 +5,7 @@ import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ar.com.avaco.fwk.core.component.service.NJBaseService;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStockInsumo;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.insumo.Insumo;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.insumo.InsumoStockHistorial;
 import ar.com.avaco.nitrophyl.repository.pieza.InsumoStockHistorialRepository;
@@ -21,7 +21,7 @@ public class InsumoStockHistorialServiceImpl extends NJBaseService<Long, InsumoS
 	public InsumoStockHistorial save(InsumoStockHistorial entity) {
 		Insumo insumo = insumoService.get(entity.getInsumo().getId());
 		Double stockActual = insumo.getCantidadStock();
-		Double nuevoStock = TipoMovimientoStock.calcularStock(stockActual, entity.getTipo(), entity.getCantidad());
+		Double nuevoStock = TipoMovimientoStockInsumo.calcularStock(stockActual, entity.getTipo(), entity.getCantidad());
 		insumo.setCantidadStock(nuevoStock);
 		entity.setInsumo(insumo);
 		return super.save(entity);

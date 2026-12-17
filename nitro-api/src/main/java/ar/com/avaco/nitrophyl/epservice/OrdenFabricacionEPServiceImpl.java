@@ -38,7 +38,7 @@ import ar.com.avaco.nitrophyl.domain.entities.lote.Lote;
 import ar.com.avaco.nitrophyl.domain.entities.molde.Molde;
 import ar.com.avaco.nitrophyl.domain.entities.molde.Troquel;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.EstadoReserva;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.OrigenMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoPiezaStock;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.Pieza;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.PiezaControl;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.PiezaPlano;
@@ -226,7 +226,7 @@ public class OrdenFabricacionEPServiceImpl
 		historialService.save(evento);
 		movimientoStockService
 				.save(PiezaStockLoteMovimiento.builder().piezaStockLote(piezaLoteStock).fecha(java.time.LocalDate.now())
-						.cantidad(asignacion.getCantidad()).origen(OrigenMovimientoStock.RESERVA_PEDIDO)
+						.cantidad(asignacion.getCantidad()).origen(TipoMovimientoPiezaStock.RESERVA_PEDIDO)
 						.observacion("Reserva " + reserva.getId() + " para OF " + of.getNumeroOT()).build());
 	}
 
@@ -521,7 +521,7 @@ public class OrdenFabricacionEPServiceImpl
 			reservaStockService.update(reserva);
 			movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 					.ordenFabricacionEntrega(reserva.getEntregaOrigen()).cantidad(reserva.getCantidadReservada())
-					.fecha(java.time.LocalDate.now()).origen(OrigenMovimientoStock.FACTURACION)
+					.fecha(java.time.LocalDate.now()).origen(TipoMovimientoPiezaStock.FACTURACION)
 					.observacion("Consumo por facturación de OF " + of.getNumeroOT()).build());
 		}
 		of.setEstado(EstadoOrdenFabricacion.FACTURADA);
@@ -683,7 +683,7 @@ public class OrdenFabricacionEPServiceImpl
 				// Registro el movimiento
 				movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 						.ordenFabricacionEntrega(reserva.getEntregaOrigen()).cantidad(reserva.getCantidadReservada())
-						.fecha(java.time.LocalDate.now()).origen(OrigenMovimientoStock.CANCELACION_RESERVA)
+						.fecha(java.time.LocalDate.now()).origen(TipoMovimientoPiezaStock.CANCELACION_RESERVA)
 						.observacion(motivo.trim()).build());
 				
 				// Calculo el restante				
@@ -715,7 +715,7 @@ public class OrdenFabricacionEPServiceImpl
 				// Registro el movimiento
 				movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 						.ordenFabricacionEntrega(nueva.getEntregaOrigen()).cantidad(conservar)
-						.fecha(java.time.LocalDate.now()).origen(OrigenMovimientoStock.RESERVA_PEDIDO)
+						.fecha(java.time.LocalDate.now()).origen(TipoMovimientoPiezaStock.RESERVA_PEDIDO)
 						.observacion("Reserva remanente luego de modificar cantidad: " + motivo.trim()).build());
 			}
 		}
@@ -775,7 +775,7 @@ public class OrdenFabricacionEPServiceImpl
 			// Registro movimiento de stock
 			movimientoStockService.save(PiezaStockLoteMovimiento.builder().piezaStockLote(saldo)
 					.ordenFabricacionEntrega(reserva.getEntregaOrigen()).cantidad(reserva.getCantidadReservada())
-					.fecha(java.time.LocalDate.now()).origen(OrigenMovimientoStock.CANCELACION_RESERVA)
+					.fecha(java.time.LocalDate.now()).origen(TipoMovimientoPiezaStock.CANCELACION_RESERVA)
 					.observacion(motivo.trim()).build());
 		}
 	}

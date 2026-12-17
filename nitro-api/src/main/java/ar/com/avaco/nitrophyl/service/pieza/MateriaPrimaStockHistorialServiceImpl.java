@@ -5,7 +5,7 @@ import javax.annotation.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import ar.com.avaco.fwk.core.component.service.NJBaseService;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStockInsumo;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.insumo.MateriaPrima;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.insumo.MateriaPrimaStockHistorial;
 import ar.com.avaco.nitrophyl.repository.pieza.MateriaPrimaStockHistorialRepository;
@@ -21,7 +21,7 @@ public class MateriaPrimaStockHistorialServiceImpl extends NJBaseService<Long, M
 	public MateriaPrimaStockHistorial save(MateriaPrimaStockHistorial entity) {
 		MateriaPrima materiaPrima = materiaPrimaService.get(entity.getMateriaPrima().getId());
 		Double stockActual = materiaPrima.getCantidadStock();
-		Double nuevoStock = TipoMovimientoStock.calcularStock(stockActual, entity.getTipo(), entity.getCantidad());
+		Double nuevoStock = TipoMovimientoStockInsumo.calcularStock(stockActual, entity.getTipo(), entity.getCantidad());
 		materiaPrima.setCantidadStock(nuevoStock);
 		entity.setMateriaPrima(materiaPrima);
 		entity.setUnidadMedida(materiaPrima.getUnidadMedidaStock());

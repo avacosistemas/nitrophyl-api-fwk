@@ -1,6 +1,6 @@
 package ar.com.avaco.nitrophyl.domain.entities.pieza;
 
-public enum TipoMovimientoStock {
+public enum TipoMovimientoStockInsumo {
 
 	INGRESO(1),
 	CONSUMIDO(-1),
@@ -10,7 +10,7 @@ public enum TipoMovimientoStock {
 
 	private Integer multiplicador;
 	
-	private TipoMovimientoStock(Integer i) {
+	private TipoMovimientoStockInsumo(Integer i) {
 		this.multiplicador = i;
 	}
 	
@@ -18,7 +18,7 @@ public enum TipoMovimientoStock {
 		return multiplicador;
 	}
 	
-	public static Double calcularStock(Double stockActual, TipoMovimientoStock tipo, Double cantidad) {
+	public static Double calcularStock(Double stockActual, TipoMovimientoStockInsumo tipo, Double cantidad) {
 		return (stockActual != null ? stockActual : 0) + (cantidad * tipo.getMultiplicador());
 	}
 	

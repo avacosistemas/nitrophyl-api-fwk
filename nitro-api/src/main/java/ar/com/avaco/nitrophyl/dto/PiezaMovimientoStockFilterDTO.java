@@ -5,7 +5,8 @@ import java.time.LocalDate;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import ar.com.avaco.fwk.core.component.dto.filter.SortPageDTO;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.OrigenMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoPiezaStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.DireccionMovimientoStock;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,7 +22,9 @@ public class PiezaMovimientoStockFilterDTO extends SortPageDTO {
 
 	private Long idPieza;
 	
-	private OrigenMovimientoStock origen;
+	private TipoMovimientoPiezaStock origen;
+
+	private DireccionMovimientoStock direccion;
 	
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
 	private LocalDate fechaDesde;

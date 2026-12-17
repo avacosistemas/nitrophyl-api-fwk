@@ -7,7 +7,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import ar.com.avaco.fwk.core.component.dto.entity.DTOAuditableEntity;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStockInsumo;
 import ar.com.avaco.nitrophyl.domain.entities.pieza.insumo.UnidadMedidaMateriaPrima;
 
 public class MateriaPrimaStockHistorialDTO extends DTOAuditableEntity<Long> {
@@ -20,7 +20,7 @@ public class MateriaPrimaStockHistorialDTO extends DTOAuditableEntity<Long> {
 
 	private Double cantidad;
 
-	private TipoMovimientoStock tipo;
+	private TipoMovimientoStockInsumo tipo;
 
 	private UnidadMedidaMateriaPrima unidadMedida;
 
@@ -60,11 +60,11 @@ public class MateriaPrimaStockHistorialDTO extends DTOAuditableEntity<Long> {
 		this.cantidad = cantidad;
 	}
 
-	public TipoMovimientoStock getTipo() {
+	public TipoMovimientoStockInsumo getTipo() {
 		return tipo;
 	}
 
-	public void setTipo(TipoMovimientoStock tipo) {
+	public void setTipo(TipoMovimientoStockInsumo tipo) {
 		this.tipo = tipo;
 	}
 

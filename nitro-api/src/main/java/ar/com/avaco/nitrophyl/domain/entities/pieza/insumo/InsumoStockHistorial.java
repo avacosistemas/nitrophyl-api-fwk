@@ -15,7 +15,7 @@ import javax.persistence.Table;
 import org.hibernate.annotations.GenericGenerator;
 
 import ar.com.avaco.fwk.core.domain.AuditableEntity;
-import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStock;
+import ar.com.avaco.nitrophyl.domain.entities.pieza.TipoMovimientoStockInsumo;
 
 @Entity
 @Table(name = "INSUMO_STOCK_HISTORIAL")
@@ -44,7 +44,7 @@ public class InsumoStockHistorial extends AuditableEntity<Long> {
 
 	@Column(name = "TIPO_MOVIMIENTO")
 	@Enumerated(EnumType.STRING)
-	private TipoMovimientoStock tipo;
+	private TipoMovimientoStockInsumo tipo;
 
 	/**
 	 * Campo en el cual se describira como se consumieron o ingresaron los items.
@@ -84,11 +84,11 @@ public class InsumoStockHistorial extends AuditableEntity<Long> {
 		this.cantidad = cantidad;
 	}
 
-	public TipoMovimientoStock getTipo() {
+	public TipoMovimientoStockInsumo getTipo() {
 		return tipo;
 	}
 
-	public void setTipo(TipoMovimientoStock tipo) {
+	public void setTipo(TipoMovimientoStockInsumo tipo) {
 		this.tipo = tipo;
 	}
 

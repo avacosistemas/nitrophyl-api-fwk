@@ -44,6 +44,8 @@ public class PiezaStockDTO extends DTOAuditableEntity<Long> {
 
 	private Long idPieza;
 
+	private Long idFormula;
+
 	@Builder.Default
 	private List<LoteStockDTO> lotes = new ArrayList<LoteStockDTO>();
 	
@@ -51,6 +53,7 @@ public class PiezaStockDTO extends DTOAuditableEntity<Long> {
 	public ProjectionList getProjections() {
 		return Projections.projectionList().add(Projections.property("id"), "id")
 				.add(Projections.property("piezaStock.pieza.id"), "idPieza")
+				.add(Projections.property("piezaStock.pieza.detalleFormula.formula.id"), "idFormula")
 				.add(Projections.property("piezaStock.pieza.denominacion"), "denominacion")
 				.add(Projections.property("piezaStock.pieza.codigo"), "codigo")
 				.add(Projections.property("piezaStock.pieza.tipo.nombre"), "tipo")

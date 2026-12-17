@@ -10,13 +10,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import ar.com.avaco.fwk.core.component.controller.AbstractDTORestController;
 import ar.com.avaco.fwk.core.component.dto.JSONResponse;
-import ar.com.avaco.fwk.core.component.dto.PageDTO;
 import ar.com.avaco.nitrophyl.dto.PiezaStockDTO;
 import ar.com.avaco.nitrophyl.dto.PiezaStockFilterDTO;
 import ar.com.avaco.nitrophyl.dto.PiezaStockResumenDTO;
 import org.springframework.web.bind.annotation.PathVariable;
 import ar.com.avaco.nitrophyl.epservice.PiezaStockEPService;
-import ar.com.avaco.nitrophyl.filter.PiezaStockFilter;
 
 @RestController
 public class PiezaStockRestController
@@ -24,8 +22,7 @@ public class PiezaStockRestController
 
 	@RequestMapping(value = "/pieza/stock", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<JSONResponse> piezaStock(PiezaStockFilterDTO filterDTO) {
-		PageDTO<PiezaStockDTO> listFilterCount = this.service.listFilterCount(new PiezaStockFilter(filterDTO), PiezaStockDTO.class);
-		return OKDATA(listFilterCount);
+		return OKDATA(this.service.listarConsulta(filterDTO));
 	}
 
 	@RequestMapping(value = "/pieza/stock/pieza/{idPieza}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)

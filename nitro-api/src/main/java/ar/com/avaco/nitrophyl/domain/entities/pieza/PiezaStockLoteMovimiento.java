@@ -61,6 +61,6 @@ public class PiezaStockLoteMovimiento extends AuditableEntity<Long> {
 
 	@Enumerated(EnumType.STRING)
 	@Column(name = "ORIGEN")
-	private OrigenMovimientoStock origen;
+	private TipoMovimientoPiezaStock origen;
 
 }
